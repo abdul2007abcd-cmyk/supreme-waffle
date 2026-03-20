@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Events — SpeakCircle Chennai</title>
+<meta name="description" content="Browse and book upcoming SpeakCircle events in Chennai — small group English speaking, social and network circles near metro stations."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23C84B2F'/><circle cx='40' cy='34' r='11' fill='%23FAF7F2'/><path d='M23 50 Q40 63 57 50' stroke='%23FAF7F2' stroke-width='3.5' stroke-linecap='round' fill='none'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF7F2;--cream2:#F2EDE4;--cream3:#E8E0D2;--cream4:#DDD4C4;
+  --ink:#1A1510;--ink2:#3D3529;--ink3:#6B5F4F;--ink4:#9C8E7C;
+  --rust:#C84B2F;--rust-l:#F0C4B8;--rust-d:#8B2E19;
+  --teal:#1B6B62;--teal-l:#B8DAD6;
+  --amber:#D4820A;--amber-l:#F5DCA8;
+  --green:#2D7A3A;--green-l:#C6E6CA;
+  --white:#FFFFFF;--border:rgba(26,21,16,0.1);--border2:rgba(26,21,16,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;background:rgba(250,247,242,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-center{display:flex;align-items:center;gap:4px;background:var(--cream2);border:1px solid var(--border2);border-radius:100px;padding:3px 5px;}
+.nav-pill{padding:5px 12px;border-radius:100px;font-size:12px;color:var(--ink3);cursor:pointer;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;font-weight:500;}
+.nav-pill:hover,.nav-pill.active{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.city-dot{width:7px;height:7px;border-radius:50%;background:var(--rust);animation:blink 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.btn-nav{background:var(--ink);color:var(--cream);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;white-space:nowrap;}
+.btn-nav:hover{background:var(--rust);}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:6px;padding:12px 20px 16px;background:var(--cream);border-bottom:1px solid var(--cream3);position:fixed;top:60px;left:0;right:0;z-index:99;}
+.mobile-nav.open{display:flex;}
+@media(max-width:640px){
+  .nav-center{display:none;}
+  .nav-burger{display:flex;}
+  .nav-right .btn-nav{display:none;}
+}
+
+/* ── VIEWS ── */
+#listing-view{display:block;}
+#detail-view{display:none;}
+
+/* ── PAGE HEADER ── */
+.page-header{padding:88px 20px 32px;max-width:1280px;margin:0 auto;}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:'Courier Prime',monospace;font-size:11px;color:var(--rust);letter-spacing:0.08em;background:var(--rust-l);padding:4px 12px;border-radius:4px;margin-bottom:14px;}
+.ph-title{font-family:'Playfair Display',serif;font-size:clamp(34px,7vw,58px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:10px;}
+.ph-title em{font-style:italic;color:var(--rust);}
+.ph-sub{font-size:14px;color:var(--ink3);line-height:1.7;max-width:520px;font-weight:300;}
+.sync-pill{display:inline-flex;align-items:center;gap:5px;font-family:'Courier Prime',monospace;font-size:10px;padding:4px 10px;border-radius:100px;border:1px solid transparent;margin-left:10px;vertical-align:middle;}
+
+/* ── FILTERS ── */
+.filters-bar{padding:0 20px 20px;max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.filter-group{display:flex;gap:3px;background:var(--cream2);border:1px solid var(--border2);border-radius:8px;padding:3px;flex-wrap:wrap;}
+.ftab{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--ink3);font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.18s;}
+.ftab.active{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+.filter-search{padding:8px 14px;border-radius:8px;background:var(--white);border:1.5px solid var(--border2);color:var(--ink);font-size:13px;outline:none;font-family:'Plus Jakarta Sans',sans-serif;flex:1;min-width:120px;max-width:220px;}
+.filter-search:focus{border-color:var(--ink3);}
+.results-count{font-family:'Courier Prime',monospace;font-size:11px;color:var(--ink4);}
+
+/* ── EVENTS GRID ── */
+.events-grid{padding:0 20px 60px;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.event-card{background:var(--white);border:1px solid var(--border2);border-radius:14px;overflow:hidden;cursor:pointer;transition:all 0.22s;-webkit-tap-highlight-color:transparent;}
+.event-card:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(26,21,16,0.1);}
+.ec-bar{height:4px;}
+.ec-bar.rust{background:var(--rust);}
+.ec-bar.teal{background:var(--teal);}
+.ec-bar.amber{background:var(--amber);}
+.ec-body{padding:18px;}
+.ec-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.ec-badge{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.1em;font-weight:700;padding:3px 8px;border-radius:4px;}
+.ec-badge.rust{background:var(--rust-l);color:var(--rust-d);}
+.ec-badge.teal{background:var(--teal-l);color:var(--teal);}
+.ec-badge.amber{background:var(--amber-l);color:var(--amber);}
+.ec-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:3px;flex-shrink:0;}
+.ec-dot.full{background:var(--rust);}
+.ec-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;line-height:1.2;margin-bottom:5px;}
+.ec-theme{font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:14px;}
+.ec-meta{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.ec-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);}
+.ec-icon{width:24px;height:24px;border-radius:5px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.spots-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.spots-track{height:4px;background:var(--cream3);border-radius:2px;overflow:hidden;margin-bottom:14px;}
+.spots-fill{height:100%;border-radius:2px;transition:width 0.8s ease;}
+.ec-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);}
+.ec-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;}
+.ec-mprice{font-size:10px;color:var(--ink4);font-family:'Courier Prime',monospace;}
+.book-btn{padding:9px 18px;border-radius:8px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;}
+.book-btn:hover{background:var(--rust);}
+.sold-badge{font-family:'Courier Prime',monospace;font-size:10px;color:var(--rust);font-weight:700;padding:4px 10px;border:1.5px solid var(--rust-l);border-radius:6px;}
+.skel{background:linear-gradient(90deg,var(--cream2) 25%,var(--cream3) 50%,var(--cream2) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:14px;height:300px;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.no-events{grid-column:1/-1;text-align:center;padding:60px 24px;}
+.no-events h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink3);margin-bottom:8px;}
+.no-events p{font-size:13px;color:var(--ink4);margin-top:6px;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* ── DETAIL VIEW ── */
+.detail-back-bar{padding:72px 20px 16px;max-width:1280px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink3);cursor:pointer;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;padding:8px 0;transition:color 0.2s;}
+.back-btn:hover{color:var(--rust);}
+
+.detail-wrap{max-width:1280px;margin:0 auto;padding:0 20px 40px;}
+
+/* Hero banner */
+.detail-hero{border-radius:16px;padding:40px 36px;margin-bottom:32px;position:relative;overflow:hidden;}
+.detail-hero.rust{background:linear-gradient(135deg,var(--rust-d) 0%,var(--rust) 100%);}
+.detail-hero.teal{background:linear-gradient(135deg,#0d4840 0%,var(--teal) 100%);}
+.detail-hero.amber{background:linear-gradient(135deg,#7a4500 0%,var(--amber) 100%);}
+.detail-hero::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.dh-tag{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.14em;color:rgba(255,255,255,0.7);margin-bottom:10px;}
+.dh-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.05;color:#fff;margin-bottom:8px;letter-spacing:-0.02em;}
+.dh-theme{font-size:15px;color:rgba(255,255,255,0.75);font-style:italic;margin-bottom:20px;}
+.dh-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.dh-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.15);padding:6px 12px;border-radius:100px;font-size:12px;color:rgba(255,255,255,0.9);font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;backdrop-filter:blur(4px);}
+
+/* Two-col layout */
+.detail-cols{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start;}
+
+/* Left col */
+.detail-left{}
+.section-head{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.12em;color:var(--ink4);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.section-head::before{content:'';display:block;width:16px;height:1px;background:var(--ink4);}
+
+/* Facts grid */
+.facts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+.fact{background:var(--white);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;}
+.fact-lbl{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.08em;color:var(--ink4);margin-bottom:5px;}
+.fact-val{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;}
+.fact-ico{font-size:18px;margin-bottom:6px;}
+
+/* Description */
+.dh-desc{font-size:15px;color:var(--ink3);line-height:1.75;margin-bottom:28px;font-weight:300;}
+
+/* Bullets */
+.bullets-head{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.bullets-list{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.bullet-row{display:flex;gap:12px;font-size:13px;color:var(--ink3);line-height:1.6;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px 14px;}
+.bdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.bdot.rust{background:var(--rust);}
+.bdot.teal{background:var(--teal);}
+.bdot.amber{background:var(--amber);}
+
+/* Facilitator */
+.fac-card{background:var(--white);border:1px solid var(--border2);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start;margin-bottom:32px;}
+.fac-av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:800;flex-shrink:0;color:#fff;}
+.fac-av.rust{background:var(--rust);}
+.fac-av.teal{background:var(--teal);}
+.fac-av.amber{background:var(--amber);}
+.fac-name{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.fac-role{font-family:'Courier Prime',monospace;font-size:10px;color:var(--ink4);letter-spacing:0.06em;margin-bottom:6px;}
+.fac-rating{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--amber);font-weight:700;}
+
+/* FAQ inside detail page */
+.detail-faq{margin-bottom:40px;}
+.faq-list{max-width:100%;}
+.faq-item{border-bottom:1px solid var(--border2);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);gap:12px;-webkit-tap-highlight-color:transparent;user-select:none;}
+@media(hover:hover){.faq-q:hover{color:var(--rust);}}
+.faq-ico{font-size:18px;color:var(--ink4);transition:transform 0.2s;flex-shrink:0;}
+.faq-a{font-size:13px;color:var(--ink3);line-height:1.7;padding-bottom:16px;display:none;}
+.faq-item.open .faq-q{color:var(--ink);}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-ico{transform:rotate(45deg);color:var(--rust);}
+
+/* ── BOOKING PANEL ── */
+.bpanel{background:var(--white);border:1px solid var(--border2);border-radius:16px;padding:24px;position:sticky;top:76px;}
+.bp-h{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;margin-bottom:4px;}
+.bp-price{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;}
+.bp-mprice{font-size:12px;color:var(--ink4);margin-bottom:16px;font-family:'Courier Prime',monospace;}
+.bp-srow{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.bp-st{font-size:12px;color:var(--ink3);font-weight:500;}
+.bp-slbl{font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;}
+.bp-track{height:5px;background:var(--cream3);border-radius:3px;overflow:hidden;margin-bottom:6px;}
+.bp-fill{height:100%;border-radius:3px;transition:width 0.8s;}
+.bp-hint{font-family:'Courier Prime',monospace;font-size:10px;color:var(--ink4);margin-bottom:18px;}
+.bp-btn{width:100%;padding:15px;border-radius:10px;font-size:15px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;border:none;cursor:pointer;transition:filter 0.2s;margin-bottom:10px;color:#fff;letter-spacing:0.01em;}
+.bp-btn:hover{filter:brightness(0.88);}
+.bp-wl{width:100%;padding:11px;border-radius:10px;background:transparent;color:var(--ink3);font-size:13px;font-weight:500;font-family:'Plus Jakarta Sans',sans-serif;border:1.5px solid var(--border2);cursor:pointer;transition:all 0.2s;margin-bottom:20px;}
+.bp-wl:hover{border-color:var(--ink3);}
+.bp-divider{height:1px;background:var(--border);margin-bottom:16px;}
+.bp-info{display:flex;flex-direction:column;gap:10px;}
+.bp-irow{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink3);}
+.bp-iico{width:28px;height:28px;border-radius:7px;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.bp-irow b{color:var(--ink);font-weight:600;display:block;font-size:12px;margin-bottom:1px;}
+
+/* ── FAQ PAGE SECTION ── */
+.faq-section{background:var(--cream2);padding:64px 20px;}
+.faq-section-inner{max-width:1200px;margin:0 auto;}
+.sec-lbl{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.14em;color:var(--ink4);display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec-lbl::before{content:'';display:block;width:20px;height:1px;background:var(--ink4);}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:6px;}
+.sec-sub{font-size:14px;color:var(--ink3);margin-bottom:32px;font-weight:300;}
+.faq-section .faq-list{max-width:720px;}
+.faq-section .faq-item{border-bottom:1px solid var(--border2);}
+.faq-section .faq-q{font-size:14px;-webkit-tap-highlight-color:transparent;user-select:none;}
+
+/* ── CTA STRIP ── */
+.cta-strip{background:var(--rust);padding:56px 20px;text-align:center;}
+.cta-strip h2{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,44px);font-weight:900;color:#fff;letter-spacing:-0.02em;line-height:1.05;margin-bottom:12px;}
+.cta-strip p{font-size:14px;color:rgba(255,255,255,0.82);max-width:460px;margin:0 auto 24px;line-height:1.65;font-weight:300;}
+.btn-white{background:#fff;color:var(--rust);padding:13px 28px;border-radius:6px;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;}
+.btn-white:hover{background:var(--cream);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:var(--cream);padding:48px 20px 24px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:flex;gap:40px;margin-bottom:40px;flex-wrap:wrap;}
+.footer-brand{max-width:260px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.footer-brand p{font-size:12px;color:rgba(250,247,242,0.5);line-height:1.7;margin-bottom:14px;}
+.footer-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.07);padding:5px 10px;border-radius:4px;font-size:11px;color:rgba(250,247,242,0.5);font-family:'Courier Prime',monospace;}
+.footer-col h4{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.12em;color:rgba(250,247,242,0.3);margin-bottom:14px;}
+.footer-col a{display:block;font-size:13px;color:rgba(250,247,242,0.55);text-decoration:none;margin-bottom:9px;cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{font-size:11px;color:rgba(250,247,242,0.3);}
+.admin-link{font-size:11px;color:rgba(250,247,242,0.3);text-decoration:none;font-family:'Courier Prime',monospace;transition:color 0.2s;}
+.admin-link:hover{color:var(--cream);}
+
+/* ── BOOKING MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;z-index:999;background:rgba(26,21,16,0.75);backdrop-filter:blur(10px);align-items:flex-end;justify-content:center;padding:0;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:0;width:100%;max-width:540px;position:relative;animation:slideUp 0.35s cubic-bezier(0.32,0.72,0,1);max-height:92vh;overflow-y:auto;}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--cream3);border-radius:2px;margin:12px auto 0;}
+.modal-inner{padding:24px 24px 32px;}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--cream2);border:none;cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--ink3);z-index:1;}
+.modal-close:hover{background:var(--cream3);}
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:24px;}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-family:'Courier Prime',monospace;flex-shrink:0;transition:all 0.3s;}
+.step-dot.done{background:var(--green);color:#fff;}
+.step-dot.active{background:var(--ink);color:var(--cream);}
+.step-dot.inactive{background:var(--cream3);color:var(--ink4);}
+.step-line{flex:1;height:2px;background:var(--cream3);}
+.step-line.done{background:var(--green);}
+.modal-step{display:none;}
+.modal-step.active{display:block;}
+.modal-tag{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.08em;color:var(--rust);margin-bottom:6px;}
+.modal h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-bottom:4px;}
+.modal-sub{font-size:13px;color:var(--ink3);margin-bottom:20px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.fg label{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.08em;color:var(--ink3);}
+.fg input,.fg select{padding:11px 13px;border-radius:8px;background:var(--cream2);border:1.5px solid var(--border2);color:var(--ink);font-size:14px;outline:none;font-family:'Plus Jakarta Sans',sans-serif;transition:border-color 0.2s;width:100%;}
+.fg input:focus,.fg select:focus{border-color:var(--ink);background:var(--white);}
+.modal-btn{width:100%;padding:14px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:background 0.2s;margin-top:6px;}
+.modal-btn:hover{background:var(--rust);}
+.modal-btn:disabled{background:var(--ink4);cursor:not-allowed;}
+.m-err{font-size:12px;color:var(--rust);margin-bottom:10px;display:none;padding:8px 12px;background:var(--rust-l);border-radius:6px;}
+.pay-amount{background:var(--cream2);border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;}
+.pay-amount-lbl{font-size:13px;color:var(--ink3);}
+.pay-amount-val{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--rust);}
+.upi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.upi-btn{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--border2);background:var(--white);cursor:pointer;transition:all 0.18s;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--ink);}
+.upi-btn:hover,.upi-btn.selected{border-color:var(--ink);background:var(--cream2);transform:translateY(-1px);}
+.upi-btn.selected{border-color:var(--rust);background:var(--rust-l);}
+.upi-btn img{width:32px;height:32px;object-fit:contain;border-radius:6px;flex-shrink:0;}
+.upi-btn .upi-name{display:flex;flex-direction:column;}
+.upi-btn .upi-app{font-size:13px;font-weight:600;}
+.upi-btn .upi-id{font-family:'Courier Prime',monospace;font-size:10px;color:var(--ink4);}
+.upi-id-box{background:var(--ink);color:var(--cream);border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.upi-id-text{font-family:'Courier Prime',monospace;font-size:15px;font-weight:700;letter-spacing:0.02em;}
+.upi-copy-btn{background:rgba(255,255,255,0.15);border:none;color:var(--cream);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;flex-shrink:0;transition:background 0.2s;}
+.upi-copy-btn:hover{background:rgba(255,255,255,0.25);}
+.upi-copy-btn.copied{background:var(--green);}
+.pay-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.pay-step{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink3);}
+.pay-step-num{width:22px;height:22px;border-radius:50%;background:var(--cream3);display:flex;align-items:center;justify-content:center;font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;color:var(--ink3);flex-shrink:0;margin-top:1px;}
+.pay-divider{display:flex;align-items:center;gap:10px;margin:16px 0;font-size:12px;color:var(--ink4);}
+.pay-divider::before,.pay-divider::after{content:'';flex:1;height:1px;background:var(--border2);}
+.txn-wrap{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.txn-label{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.08em;color:var(--ink3);}
+.txn-input{padding:12px 14px;border-radius:8px;background:var(--cream2);border:1.5px solid var(--border2);color:var(--ink);font-size:14px;font-family:'Courier Prime',monospace;outline:none;letter-spacing:0.04em;transition:border-color 0.2s;}
+.txn-input:focus{border-color:var(--rust);background:var(--white);}
+.txn-hint{font-size:11px;color:var(--ink4);font-style:italic;}
+.success-wrap{text-align:center;padding:20px 0 8px;}
+.success-ico{font-size:52px;margin-bottom:16px;animation:pop 0.5s cubic-bezier(0.175,0.885,0.32,1.275);}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;margin-bottom:8px;}
+.success-sub{font-size:14px;color:var(--ink3);line-height:1.65;margin-bottom:24px;}
+.whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:10px;background:#25D366;color:#fff;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:none;transition:filter 0.2s;margin-bottom:12px;}
+.whatsapp-btn:hover{filter:brightness(0.92);}
+.close-btn{width:100%;padding:12px;border-radius:10px;background:transparent;color:var(--ink3);font-size:14px;font-weight:500;font-family:'Plus Jakarta Sans',sans-serif;border:1.5px solid var(--border2);cursor:pointer;transition:all 0.2s;}
+.close-btn:hover{border-color:var(--ink3);}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .modal-bg{align-items:center;padding:20px;}
+  .modal{border-radius:20px;max-height:88vh;}
+  @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+}
+@media(min-width:768px){
+  nav{padding:0 40px;height:64px;}
+  .mobile-nav{top:64px;}
+  .page-header{padding:104px 40px 36px;}
+  .filters-bar{padding:0 40px 28px;}
+  .events-grid{padding:0 40px 80px;gap:20px;}
+  .detail-back-bar{padding:88px 40px 20px;}
+  .detail-wrap{padding:0 40px 60px;}
+  .facts-grid{grid-template-columns:repeat(3,1fr);}
+  .faq-section{padding:80px 40px;}
+  .cta-strip{padding:72px 40px;}
+  footer{padding:56px 40px 28px;}
+}
+@media(max-width:900px){
+  .detail-cols{grid-template-columns:1fr;}
+  .bpanel{position:static;}
+}
+@media(max-width:480px){
+  .frow{grid-template-columns:1fr;}
+  .upi-grid{grid-template-columns:1fr 1fr;}
+  .facts-grid{grid-template-columns:1fr 1fr;}
+  .detail-hero{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">
+    <svg width="32" height="32" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+      <circle cx="36" cy="36" r="33" stroke="#1A1510" stroke-width="2.5"/>
+      <circle cx="36" cy="30" r="10" fill="#C84B2F"/>
+      <path d="M20 44 Q36 56 52 44" stroke="#C84B2F" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M10 36 Q10 20 24 14" stroke="#1A1510" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+      <path d="M62 36 Q62 20 48 14" stroke="#1A1510" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+    </svg><span>Speak<em style="color:#C84B2F;font-style:italic;">Circle.</em></span>
+  </a>
+  <div class="nav-center">
+    <button class="nav-pill active" onclick="showListing()">Events</button>
+    <button class="nav-pill" onclick="window.location.href='/#why'">Why us</button>
+    <button class="nav-pill" onclick="window.location.href='/#stories'">Stories</button>
+    <button class="nav-pill" onclick="scrollToFAQ()">FAQ</button>
+  </div>
+  <div class="nav-right">
+    <span class="city-dot"></span>
+    <button class="btn-nav" onclick="showListing()">Book a spot</button>
+    <button class="nav-burger" id="nav-burger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <button class="nav-pill active" onclick="showListing();closeMobileNav()">Events</button>
+  <button class="nav-pill" onclick="window.location.href='/#why';closeMobileNav()">Why us</button>
+  <button class="nav-pill" onclick="window.location.href='/#stories';closeMobileNav()">Stories</button>
+  <button class="nav-pill" onclick="scrollToFAQ();closeMobileNav()">FAQ</button>
+  <button class="btn-nav" style="width:100%;margin-top:8px" onclick="showListing();closeMobileNav()">Book a spot</button>
+</div>
+
+<!-- ══════════════════════════════════
+     LISTING VIEW
+     ══════════════════════════════════ -->
+<div id="listing-view">
+  <div class="page-header">
+    <div class="ph-eyebrow">● Chennai</div>
+    <h1 class="ph-title">Upcoming<br><em>circles.</em>
+      <span id="sync-badge" class="sync-pill" style="background:var(--cream3);color:var(--ink4)">Loading…</span>
+    </h1>
+    <p class="ph-sub">Browse all upcoming small-group events. Click any card to see full details, then book your spot in seconds.</p>
+  </div>
+  <div class="filters-bar">
+    <div class="filter-group">
+      <button class="ftab active" onclick="setFilter('all',this)">All</button>
+      <button class="ftab" onclick="setFilter('skill',this)">Skill</button>
+      <button class="ftab" onclick="setFilter('social',this)">Social</button>
+      <button class="ftab" onclick="setFilter('network',this)">Network</button>
+    </div>
+    <input class="filter-search" type="text" placeholder="Search events…" oninput="setSearch(this.value)"/>
+    <div class="results-count" id="rc">—</div>
+  </div>
+  <div class="events-grid" id="events-grid">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     DETAIL VIEW
+     ══════════════════════════════════ -->
+<div id="detail-view">
+  <div class="detail-back-bar">
+    <button class="back-btn" onclick="showListing()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to all events
+    </button>
+  </div>
+  <div class="detail-wrap">
+    <!-- Hero Banner (rendered by JS) -->
+    <div id="detail-hero-wrap"></div>
+
+    <!-- Two-col: info + booking -->
+    <div class="detail-cols">
+      <div id="dh-left"></div>
+      <div class="bpanel" id="bpanel"></div>
+    </div>
+
+    <!-- FAQ in detail page -->
+    <div class="detail-faq" id="detail-faq-wrap">
+      <div class="section-head" id="detail-faq-label">QUESTIONS ABOUT THIS CIRCLE</div>
+      <div class="faq-list" id="detail-faq-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     FAQ SECTION (listing page)
+     ══════════════════════════════════ -->
+<section class="faq-section" id="faq-section">
+  <div class="faq-section-inner">
+    <div class="sec-lbl">QUESTIONS</div>
+    <h2 class="sec-title">Before you book</h2>
+    <p class="sec-sub">Common questions about all our circles.</p>
+    <div class="faq-list" id="faq-main-list"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <h2>Your first circle<br>starts here.</h2>
+  <p>5 to 10 people. 60 minutes. One trained facilitator. Near a Chennai metro station.</p>
+  <button class="btn-white" onclick="showListing();window.scrollTo({top:0,behavior:'smooth'})">See all events →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="32" height="32" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <circle cx="36" cy="36" r="33" stroke="#FAF7F2" stroke-width="2.5"/>
+            <circle cx="36" cy="30" r="10" fill="#C84B2F"/>
+            <path d="M20 44 Q36 56 52 44" stroke="#C84B2F" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M10 36 Q10 20 24 14" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M62 36 Q62 20 48 14" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+          </svg>
+          <span>Speak<em style="color:#C84B2F;font-style:italic;">Circle.</em></span>
+        </div>
+        <p>Curated small-group events in Chennai for young adults who want to communicate better and connect deeper.</p>
+        <div class="footer-badge"><span class="city-dot" style="width:6px;height:6px"></span>Chennai only</div>
+      </div>
+      <div class="footer-col">
+        <h4>CIRCLES</h4>
+        <a onclick="setFilter('skill',null);showListing()">Skill Circle</a>
+        <a onclick="setFilter('social',null);showListing()">Social Circle</a>
+        <a onclick="setFilter('network',null);showListing()">Network Circle</a>
+      </div>
+      <div class="footer-col">
+        <h4>CONNECT</h4>
+        <a href="https://instagram.com/speakcirclechennai" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/919445883798" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SpeakCircle Chennai. All rights reserved.</p>
+      <a href="/admin" class="admin-link">Admin →</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     BOOKING MODAL — 3 STEPS
+     ══════════════════════════════════ -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-inner">
+      <!-- Step bar -->
+      <div style="margin-bottom:20px">
+        <div class="step-bar">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="step-dot active" id="sd1">1</div>
+          </div>
+          <div class="step-line" id="sl1"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="step-dot inactive" id="sd2">2</div>
+          </div>
+          <div class="step-line" id="sl2"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div class="step-dot inactive" id="sd3">3</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px">
+          <span style="font-family:'Courier Prime',monospace;font-size:9px;color:var(--ink4)">Details</span>
+          <span style="font-family:'Courier Prime',monospace;font-size:9px;color:var(--ink4);margin-left:20px">Payment</span>
+          <span style="font-family:'Courier Prime',monospace;font-size:9px;color:var(--ink4)">Confirmed</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Details -->
+      <div class="modal-step active" id="step1">
+        <div class="modal-tag" id="m-tag">SKILL CIRCLE</div>
+        <h2>Book your spot</h2>
+        <p class="modal-sub" id="m-sub">English Speaking Circle · ₹299</p>
+        <div class="frow">
+          <div class="fg"><label>FIRST NAME</label><input type="text" id="f-fname" placeholder="Your name"/></div>
+          <div class="fg"><label>LAST NAME</label><input type="text" id="f-lname" placeholder="Last name"/></div>
+        </div>
+        <div class="fg"><label>PHONE (WhatsApp number)</label>
+          <div style="display:flex;align-items:center;border:1.5px solid var(--cream3);border-radius:10px;overflow:hidden;background:var(--white);transition:border-color 0.2s;" onfocusin="this.style.borderColor='var(--ink)'" onfocusout="this.style.borderColor='var(--cream3)'">
+            <span style="padding:0 10px 0 14px;font-size:14px;color:var(--ink3);font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;border-right:1.5px solid var(--cream3);line-height:44px;background:var(--cream2);">+91</span>
+            <input type="tel" id="f-phone" placeholder="98765 43210" maxlength="10" style="border:none!important;border-radius:0!important;flex:1;padding:0 14px;" oninput="this.value=this.value.replace(/[^0-9]/g,'').substring(0,10)"/>
+          </div>
+        </div>
+        <div class="fg"><label>HOW DID YOU HEAR ABOUT US?</label>
+          <select id="f-source">
+            <option>Instagram</option><option>Friend / referral</option>
+            <option>LinkedIn</option><option>College group</option><option>Other</option>
+          </select>
+        </div>
+        <div class="m-err" id="err1"></div>
+        <button class="modal-btn" onclick="goToPayment()">Continue to payment →</button>
+      </div>
+
+      <!-- Step 2: Payment -->
+      <div class="modal-step" id="step2">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div class="modal-tag" style="margin-bottom:0">PAYMENT</div>
+          <button onclick="goToStep(1)" style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--ink3);font-family:'Plus Jakarta Sans',sans-serif;padding:4px 0">← Back</button>
+        </div>
+        <h2>Complete payment</h2>
+        <p class="modal-sub">Pay via UPI to confirm your spot</p>
+        <div class="pay-amount">
+          <div>
+            <div class="pay-amount-lbl">Amount to pay</div>
+            <div style="font-size:12px;color:var(--ink4);font-family:'Courier Prime',monospace" id="pay-event-name">—</div>
+          </div>
+          <div class="pay-amount-val" id="pay-amount">₹299</div>
+        </div>
+        <div style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.08em;color:var(--ink3);margin-bottom:10px">CHOOSE YOUR UPI APP</div>
+        <div class="upi-grid">
+          <button class="upi-btn" id="upi-gpay" onclick="selectUPI('gpay')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/120px-Google_Pay_Logo.svg.png" alt="GPay" onerror="this.style.display='none'"/>
+            <div class="upi-name"><span class="upi-app">GPay</span><span class="upi-id">Google Pay</span></div>
+          </button>
+          <button class="upi-btn" id="upi-phonepe" onclick="selectUPI('phonepe')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/120px-PhonePe_Logo.svg.png" alt="PhonePe" onerror="this.style.display='none'"/>
+            <div class="upi-name"><span class="upi-app">PhonePe</span><span class="upi-id">PhonePe UPI</span></div>
+          </button>
+          <button class="upi-btn" id="upi-paytm" onclick="selectUPI('paytm')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/120px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm" onerror="this.style.display='none'"/>
+            <div class="upi-name"><span class="upi-app">Paytm</span><span class="upi-id">Paytm UPI</span></div>
+          </button>
+          <button class="upi-btn" id="upi-other" onclick="selectUPI('other')">
+            <div style="width:32px;height:32px;background:var(--cream3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px">💳</div>
+            <div class="upi-name"><span class="upi-app">Any UPI</span><span class="upi-id">Other apps</span></div>
+          </button>
+        </div>
+        <button class="modal-btn" id="open-upi-btn" onclick="openUPIApp()" style="display:none;margin-top:0;margin-bottom:14px;background:var(--ink);font-size:14px;">Open in app →</button>
+        <div style="font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.08em;color:var(--ink3);margin-bottom:8px">PAY TO THIS UPI ID</div>
+        <div class="upi-id-box">
+          <div class="upi-id-text">speakcircle@slc</div>
+          <button class="upi-copy-btn" id="copy-btn" onclick="copyUPI()">Copy</button>
+        </div>
+        <div class="pay-steps">
+          <div class="pay-step"><div class="pay-step-num">1</div>Open your UPI app (GPay / PhonePe / Paytm)</div>
+          <div class="pay-step"><div class="pay-step-num">2</div>Pay <strong id="pay-step-amount">₹299</strong> to <strong>speakcircle@slc</strong></div>
+          <div class="pay-step"><div class="pay-step-num">3</div>Copy the Transaction ID from your app</div>
+          <div class="pay-step"><div class="pay-step-num">4</div>Paste it below and click Confirm</div>
+        </div>
+        <div class="pay-divider">Enter Transaction ID after payment</div>
+        <div class="txn-wrap">
+          <div class="txn-label">UPI TRANSACTION ID *</div>
+          <input class="txn-input" type="text" id="txn-id" placeholder="e.g. 426987654321 or T2024XXXXXX" autocomplete="off"/>
+          <div class="txn-hint">Found in your UPI app under payment history</div>
+        </div>
+        <div class="m-err" id="err2"></div>
+        <button class="modal-btn" onclick="confirmPayment()">Confirm booking →</button>
+        <button style="width:100%;padding:11px;background:transparent;border:none;color:var(--ink4);font-size:13px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:6px" onclick="goToStep(1)">← Back</button>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div class="modal-step" id="step3">
+        <div class="success-wrap">
+          <div class="success-ico">🎉</div>
+          <div class="success-title">You're booked!</div>
+          <p class="success-sub">Your spot is reserved. We'll confirm on WhatsApp once we verify your payment.<br><br>
+            <strong>Transaction ID:</strong> <span id="conf-txn" style="font-family:'Courier Prime',monospace;color:var(--rust)"></span>
+          </p>
+          <a class="whatsapp-btn" id="whatsapp-link" href="#" target="_blank">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Message us on WhatsApp
+          </a>
+          <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// SUPABASE
+// ══════════════════════════════════════
+const SUPA_URL = 'https://yafszankflyimtymdcie.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlhZnN6YW5rZmx5aW10eW1kY2llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MTM0OTAsImV4cCI6MjA4OTQ4OTQ5MH0.Jv5wrlVnxE0gOXfZwQfW-DvxOpciohcPi38OdFb7G_M';
+
+const db = (() => {
+  const _h = () => ({'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'});
+  const base = () => SUPA_URL + '/rest/v1/';
+  function Query(table){this._table=table;this._params={};this._method='GET';this._body=null;}
+  Query.prototype.select=function(c){this._params.select=c;return this;};
+  Query.prototype.eq=function(col,val){this._params[col]='eq.'+val;return this;};
+  Query.prototype.order=function(col,opts){this._params.order=col+'.'+((opts&&opts.ascending===false)?'desc':'asc');return this;};
+  Query.prototype.limit=function(n){this._params.limit=n;return this;};
+  Query.prototype.update=function(body){this._method='PATCH';this._body=body;return this;};
+  Query.prototype.insert=function(body){this._method='POST';this._body=body;return this;};
+  Query.prototype.delete=function(){this._method='DELETE';return this;};
+  Query.prototype.then=function(res,rej){return this._run().then(res,rej);};
+  Query.prototype._run=async function(){
+    const url=new URL(base()+this._table);
+    const h=_h();
+    if(this._method==='PATCH'||this._method==='POST')h['Prefer']='return=representation';
+    if(this._method==='DELETE')h['Prefer']='return=minimal';
+    Object.entries(this._params).forEach(([k,v])=>url.searchParams.set(k,v));
+    const opts={method:this._method,headers:h};
+    if(this._body)opts.body=JSON.stringify(this._body);
+    const r=await fetch(url.toString(),opts);
+    const text=await r.text();
+    let data=null;
+    try{data=text?JSON.parse(text):null;}catch(e){data=null;}
+    if(!r.ok){const msg=(data&&data.message)?data.message:(text||r.statusText);return{data:null,error:{message:msg}};}
+    return{data:Array.isArray(data)?data:(data?[data]:[]),error:null};
+  };
+  return{from(table){return new Query(table);}};
+})();
+
+const TC={skill:'rust',social:'teal',network:'amber'};
+const TL={skill:'SKILL CIRCLE',social:'SOCIAL CIRCLE',network:'NETWORK CIRCLE'};
+const TV={skill:'var(--rust)',social:'var(--teal)',network:'var(--amber)'};
+const PRICES={skill:299,social:249,network:399};
+const WHATSAPP_NUMBER='919445883798';
+
+let _all=[], _filter='all', _search='';
+let _bookingData={};
+let _selectedUPI='';
+
+// ── FAQ DATA: Common (listing page bottom) + Type-specific (detail view) ──
+const FAQ_COMMON = [
+  {q:'How do I book a spot?', a:'Click any event card, read the full details, then hit "Book my spot". Fill in your name and WhatsApp number, pay via UPI, enter the transaction ID and you are confirmed.'},
+  {q:'What is the refund policy?', a:'Full refund if you cancel 12+ hours before the session. If we cancel, you get a full refund plus a discount code for your next booking.'},
+  {q:'How do I pay?', a:'UPI only - GPay, PhonePe, Paytm or any UPI app. Pay to <strong>speakcircle@slc</strong> and enter the transaction ID to confirm your spot instantly.'},
+  {q:'How many people will be there?', a:'Every circle is capped at 10 people. Most sessions run with 6-8 for the best group dynamic.'},
+  {q:'Where are the events held?', a:'Always within 5 minutes of a Chennai metro station. The exact venue is shown on each event card.'},
+  {q:'Can I attend more than one circle?', a:'Absolutely - many members attend multiple circle types. Each session is self-contained so you can join in any order.'},
+];
+
+const FAQ_BY_TYPE = {
+  skill: [
+    {q:'Do I need to prepare anything?', a:'Nothing at all. Just show up. The facilitator guides the entire session with structured activities.'},
+    {q:'What if my English is not strong?', a:'Skill Circles are designed for all levels. No grammar policing - imperfect English is celebrated. The goal is confidence, not perfection.'},
+    {q:"I'm introverted. Will I be forced to speak?", a:"You'll be gently invited, never forced. Most introverts end up speaking far more than they expected - the format makes it easy."},
+    {q:'What happens during the 60 minutes?', a:'A quick warm-up, a structured speaking activity with a prompt, small group discussion, and a short debrief. The facilitator keeps everything flowing.'},
+  ],
+  social: [
+    {q:'Do I need to know anyone there?', a:"No - that's the whole point. Social Circles are designed to help you connect with new people in Chennai. Everyone arrives as a stranger."},
+    {q:"I'm shy. Will this be awkward?", a:'The facilitator uses structured icebreakers that make conversation flow naturally. Most people say it feels easy within the first 10 minutes.'},
+    {q:'What kind of activities are involved?', a:'Light games, conversation prompts and group activities - all designed to spark genuine connections, not forced small talk.'},
+    {q:'Can I come alone?', a:'Most people do! Coming alone usually means you end up connecting with more people than if you came with a friend.'},
+  ],
+  network: [
+    {q:'Do I need to prepare anything?', a:"Yes - prepare a 30-second intro: your name, what you do, and what you're looking for. That's it."},
+    {q:'What industries attend Network Circles?', a:'It varies each session - tech, design, marketing, finance, freelancers. The mix is intentional to spark cross-industry connections.'},
+    {q:'Is this just another speed networking event?', a:'Not at all. The format is built around real conversation, not card exchanges. You leave with 3-5 meaningful connections.'},
+    {q:'How do I follow up after the session?', a:'The facilitator creates a shared WhatsApp group for each session so everyone can stay connected after the circle ends.'},
+  ],
+};
+
+function renderFAQ(containerId, eventType) {
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  const items = eventType ? (FAQ_BY_TYPE[eventType] || FAQ_BY_TYPE.skill) : FAQ_COMMON;
+  container.innerHTML = items.map(function(item, i) {
+    return '<div class="faq-item' + (i===0?' open':'') + '">' +
+      '<div class="faq-q" onclick="toggleFaq(this)">' + item.q + ' <span class="faq-ico">+</span></div>' +
+      '<div class="faq-a">' + item.a + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ── HELPERS ──
+function fmtDate(d,t){
+  if(!d)return'—';
+  const dt=new Date(d+'T'+(t||'00:00'));
+  return dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+(t?' · '+fmtTime(t):'');
+}
+function fmtTime(t){
+  if(!t)return'';
+  const[h,m]=t.split(':').map(Number);
+  return`${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+}
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open');}
+function toggleFaq(el){el.parentElement.classList.toggle('open');}
+function scrollToFAQ(){
+  showListing();
+  setTimeout(()=>{
+    const el=document.getElementById('faq-section');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },100);
+}
+
+// ── LOAD EVENTS ──
+function joinWaitlist(ev){
+  if(!ev||!ev.id)return;
+  const msg=encodeURIComponent('Hi SpeakCircle! I want to join the waitlist for: '+ev.title+' ('+fmtDate(ev.date,ev.time)+')');
+  window.open('https://wa.me/919445883798?text='+msg,'_blank');
+}
+
+async function loadEvents(){
+  const badge=document.getElementById('sync-badge');
+  try{
+    const{data,error}=await db.from('events').select('*').eq('status','upcoming').order('date',{ascending:true});
+    if(error)throw error;
+    _all=data||[];
+    badge.textContent='● Live · '+_all.length+' event'+(_all.length!==1?'s':'');
+    badge.style.background='var(--teal-l)';badge.style.color='var(--teal)';badge.style.border='1px solid var(--teal-l)';
+    renderListing();
+  }catch(e){
+    badge.textContent='● Could not connect';
+    badge.style.background='var(--rust-l)';badge.style.color='var(--rust)';
+    document.getElementById('events-grid').innerHTML=`<div class="no-events"><div style="font-size:36px;margin-bottom:12px">⚠</div><h3>Could not load events</h3><p>${e.message}</p></div>`;
+  }
+}
+
+// ── LISTING ──
+function setFilter(f,btn){
+  _filter=f;
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else{const ix={all:0,skill:1,social:2,network:3}[f];document.querySelectorAll('.ftab')[ix]?.classList.add('active');}
+  renderListing();
+}
+function setSearch(v){_search=v;renderListing();}
+
+function renderListing(){
+  const q=_search.toLowerCase();
+  const list=_all.filter(e=>{
+    const mt=_filter==='all'||e.type===_filter;
+    const ms=!q||e.title?.toLowerCase().includes(q)||e.theme?.toLowerCase().includes(q)||e.venue?.toLowerCase().includes(q)||e.metro?.toLowerCase().includes(q);
+    return mt&&ms;
+  });
+  document.getElementById('rc').textContent=list.length+' event'+(list.length!==1?'s':'');
+  const grid=document.getElementById('events-grid');
+  if(!list.length){
+    grid.innerHTML=`<div class="no-events"><div style="font-size:36px;margin-bottom:12px">${_filter!=='all'||_search?'🔍':'📅'}</div><h3>${_filter!=='all'||_search?'No events match':'No upcoming events'}</h3><p>${_filter!=='all'||_search?'Try a different filter.':'Events will appear here once created.'}</p></div>`;
+    return;
+  }
+  grid.innerHTML=list.map(e=>{
+    const sl=(e.cap||8)-(e.booked||0);
+    const pct=Math.round((e.booked||0)/(e.cap||8)*100);
+    const full=sl<=0;
+    const c=TC[e.type]||'rust';
+    const cv=TV[e.type]||'var(--rust)';
+    return`<div class="event-card" onclick="openDetail('${e.id}')">
+      <div class="ec-bar ${c}"></div>
+      <div class="ec-body">
+        <div class="ec-top">
+          <div class="ec-badge ${c}">${TL[e.type]||e.type?.toUpperCase()}</div>
+          <div class="ec-dot${full?' full':''}"></div>
+        </div>
+        <div class="ec-title">${e.title}</div>
+        <div class="ec-theme">"${e.theme||''}"</div>
+        <div class="ec-meta">
+          <div class="ec-row"><div class="ec-icon">📅</div>${fmtDate(e.date,e.time)}</div>
+          <div class="ec-row"><div class="ec-icon">🕐</div>${fmtTime(e.time)} – ${fmtTime(e.end_time)}</div>
+          <div class="ec-row"><div class="ec-icon">📍</div>${e.venue||'—'} · ${e.metro||''} metro</div>
+          <div class="ec-row"><div class="ec-icon">🎙</div>${e.fac||'—'}${e.fac_rating?' · ★'+e.fac_rating:''}</div>
+        </div>
+        <div class="spots-row">
+          <span style="font-size:11px;color:var(--ink3)">${e.booked||0}/${e.cap||8} filled</span>
+          <span style="font-family:'Courier Prime',monospace;font-size:10px;font-weight:700;color:${full?'var(--rust)':cv}">${full?'FULL':sl+' LEFT'}</span>
+        </div>
+        <div class="spots-track"><div class="spots-fill" style="width:${pct}%;background:${cv}"></div></div>
+        <div class="ec-footer">
+          <div>
+            <div class="ec-price" style="color:${cv}">₹${e.price}</div>
+            <div class="ec-mprice">₹${e.member_price||'—'} for members</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${sl<=3&&!full?`<span style="font-family:'Courier Prime',monospace;font-size:10px;color:var(--rust);font-weight:700;animation:pulse 1.5s infinite">🔥 ${sl} left</span>`:''}
+            ${full?`<div class="sold-badge">Sold out</div>`:`<button class="book-btn" onclick="openModal('${e.type}',event,'${e.id}');event.stopPropagation()">Book →</button>`}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── DETAIL ──
+function openDetail(id){
+  const e=_all.find(ev=>ev.id===id);if(!e)return;
+  renderDetail(e);
+  document.getElementById('listing-view').style.display='none';
+  document.getElementById('detail-view').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showListing(){
+  document.getElementById('detail-view').style.display='none';
+  document.getElementById('listing-view').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderDetail(e){
+  const c=TC[e.type]||'rust';
+  const cv=TV[e.type]||'var(--rust)';
+  const sl=(e.cap||8)-(e.booked||0);
+  const pct=Math.round((e.booked||0)/(e.cap||8)*100);
+  const full=sl<=0;
+  const bullets=e.bullets||[];
+  const facInitials=(e.fac||'FC').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+
+  // Hero banner
+  document.getElementById('detail-hero-wrap').innerHTML=`
+    <div class="detail-hero ${c}">
+      <div class="dh-tag">${TL[e.type]||''} · CHENNAI</div>
+      <h1 class="dh-title">${e.title}</h1>
+      <div class="dh-theme">"${e.theme||''}"</div>
+      <div class="dh-pills">
+        <span class="dh-pill">📅 ${fmtDate(e.date,e.time)}</span>
+        <span class="dh-pill">🕐 ${fmtTime(e.time)} – ${fmtTime(e.end_time)}</span>
+        <span class="dh-pill">📍 ${e.venue||'—'}</span>
+        <span class="dh-pill">👥 ${e.booked||0}/${e.cap||8} filled</span>
+        <span class="dh-pill">💰 ₹${e.price}</span>
+      </div>
+    </div>
+  `;
+
+  // Left column
+  document.getElementById('dh-left').innerHTML=`
+    <div style="margin-bottom:24px">
+      <div class="section-head">ABOUT THIS EVENT</div>
+      <p class="dh-desc">${e.description||'Join us for an immersive '+TL[e.type]+' experience — 60 minutes of structured conversation in a small group of 5–10 people, always near a Chennai metro station.'}</p>
+    </div>
+
+    <div class="facts-grid" style="margin-bottom:28px">
+      <div class="fact"><div class="fact-ico">📅</div><div class="fact-lbl">DATE & TIME</div><div class="fact-val">${fmtDate(e.date,e.time)}</div></div>
+      <div class="fact"><div class="fact-ico">⏱</div><div class="fact-lbl">DURATION</div><div class="fact-val">${fmtTime(e.time)} – ${fmtTime(e.end_time)||'60 min session'}</div></div>
+      <div class="fact"><div class="fact-ico">📍</div><div class="fact-lbl">VENUE</div><div class="fact-val">${e.venue||'—'}</div></div>
+      <div class="fact"><div class="fact-ico">🚇</div><div class="fact-lbl">NEAREST METRO</div><div class="fact-val">${e.metro||'—'} station</div></div>
+      <div class="fact"><div class="fact-ico">👥</div><div class="fact-lbl">GROUP SIZE</div><div class="fact-val">Max ${e.cap||8} people · ${e.booked||0} booked</div></div>
+      <div class="fact"><div class="fact-ico">💰</div><div class="fact-lbl">PRICE</div><div class="fact-val">₹${e.price} · ₹${e.member_price||'—'} members</div></div>
+    </div>
+
+    ${bullets.length?`
+    <div style="margin-bottom:28px">
+      <div class="section-head">WHAT HAPPENS IN THIS SESSION</div>
+      <div class="bullets-list">
+        ${bullets.map(b=>`<div class="bullet-row"><div class="bdot ${c}"></div><div>${b}</div></div>`).join('')}
+      </div>
+    </div>`:''}
+
+    <div style="margin-bottom:28px">
+      <div class="section-head">YOUR FACILITATOR</div>
+      <div class="fac-card">
+        <div class="fac-av ${c}">${facInitials}</div>
+        <div>
+          <div class="fac-name">${e.fac||'Our Facilitator'}</div>
+          <div class="fac-role">CERTIFIED SPEAKCIRCLE FACILITATOR</div>
+          ${e.fac_rating?`<div class="fac-rating">★ ${e.fac_rating} <span style="color:var(--ink4);font-weight:400;font-size:11px">facilitator rating</span></div>`:''}
+          <p style="font-size:13px;color:var(--ink3);line-height:1.6;margin-top:8px">Trained to ensure every participant speaks, feels heard, and leaves with a new connection. Our facilitators follow SpeakCircle's structured session format every time.</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // FAQ for this detail view - show type-specific questions
+  const faqLabel = document.getElementById('detail-faq-label');
+  const typeNames = {skill:'ENGLISH SPEAKING CIRCLE', social:'SOCIAL CIRCLE', network:'NETWORK CIRCLE'};
+  if(faqLabel) faqLabel.textContent = 'QUESTIONS ABOUT ' + (typeNames[e.type] || 'THIS CIRCLE');
+  renderFAQ('detail-faq-list', e.type);
+
+  // Booking panel
+  document.getElementById('bpanel').innerHTML=`
+    <div class="bp-h">Reserve your spot</div>
+    <div class="bp-price" style="color:${cv}">₹${e.price}</div>
+    <div class="bp-mprice">₹${e.member_price||'—'} for members</div>
+    <div class="bp-srow">
+      <span class="bp-st">${e.booked||0} of ${e.cap||8} spots filled</span>
+      <span class="bp-slbl" style="color:${full?'var(--rust)':cv}">${full?'SOLD OUT':sl+' SPOT'+(sl!==1?'S':'')+' LEFT'}</span>
+    </div>
+    <div class="bp-track"><div class="bp-fill" style="width:${pct}%;background:${cv}"></div></div>
+    <div class="bp-hint">${full?'All spots taken — join waitlist':'${sl<=3?"🔥 Filling fast — book now":"Secure your spot early"}'}</div>
+    ${full
+      ?`<button class="bp-btn" style="background:var(--ink4)" disabled>Sold out</button>`
+      :`<button class="bp-btn" style="background:${cv}" onclick="openModal('${e.type}',event,'${e.id}')">Book my spot →</button>`
+    }
+    <button class="bp-wl" onclick="joinWaitlist(${JSON.stringify(e).replace(/"/g,'&quot;')})">Join waitlist →</button>
+    <div class="bp-divider"></div>
+    <div class="bp-info">
+      <div class="bp-irow"><div class="bp-iico">📅</div><div><b>Date & time</b>${fmtDate(e.date,e.time)}</div></div>
+      <div class="bp-irow"><div class="bp-iico">📍</div><div><b>Location</b>${e.venue||'—'} · ${e.metro||''} metro</div></div>
+      <div class="bp-irow"><div class="bp-iico">🎙</div><div><b>Facilitator</b>${e.fac||'—'}${e.fac_rating?' · ★'+e.fac_rating:''}</div></div>
+      <div class="bp-irow"><div class="bp-iico">💳</div><div><b>Payment</b>UPI only · speakcircle@slc</div></div>
+      <div class="bp-irow"><div class="bp-iico">↩</div><div><b>Refund</b>Full refund if cancelled 12 hrs before</div></div>
+    </div>
+  `;
+}
+
+// ── MODAL STEPS ──
+function goToStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i).classList.toggle('active',i===n);
+    const dot=document.getElementById('sd'+i);
+    if(i<n)dot.className='step-dot done';
+    else if(i===n)dot.className='step-dot active';
+    else dot.className='step-dot inactive';
+  });
+  [1,2].forEach(i=>{
+    const line=document.getElementById('sl'+i);
+    if(line)line.className='step-line'+(i<n?' done':'');
+  });
+  document.querySelector('.modal').scrollTop=0;
+}
+
+const TAGS={skill:'SKILL CIRCLE',social:'SOCIAL CIRCLE',network:'NETWORK CIRCLE'};
+const SUBS={skill:'English Speaking Circle · ₹299',social:'Fun Social Circle · ₹249',network:'Network Circle · ₹399'};
+
+function openModal(type,e,eventId){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const t=type||'skill';
+  document.getElementById('m-tag').textContent=TAGS[t];
+  const preEv=eventId?_all.find(ev=>ev.id===eventId):null;
+  document.getElementById('m-sub').textContent=preEv?(preEv.title+' · ₹'+preEv.price):SUBS[t];
+  _bookingData={event_id:eventId||null};
+  document.getElementById('f-fname').value='';
+  document.getElementById('f-lname').value='';
+  document.getElementById('f-phone').value='';
+  goToStep(1);
+  document.getElementById('err1').style.display='none';
+  document.getElementById('err2').style.display='none';
+  document.getElementById('txn-id').value='';
+  _selectedUPI='';
+  document.querySelectorAll('.upi-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('open');
+  _selectedUPI='';
+  document.querySelectorAll('.upi-btn').forEach(b=>b.classList.remove('selected'));
+  const openBtn=document.getElementById('open-upi-btn');
+  if(openBtn)openBtn.style.display='none';
+}
+
+// ── STEP 1 → 2 ──
+function goToPayment(){
+  const fname=document.getElementById('f-fname').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const err=document.getElementById('err1');
+  if(!fname){err.textContent='Please enter your name.';err.style.display='block';return;}
+  if(!phone||phone.length<10){err.textContent='Please enter a valid 10-digit WhatsApp number.';err.style.display='block';return;}
+  err.style.display='none';
+  const selEvId=(_bookingData&&_bookingData.event_id)||'';
+  const selEv=_all.find(e=>e.id===selEvId)||null;
+  const evType=(selEv&&selEv.type)||'skill';
+  _bookingData={
+    name:fname+' '+document.getElementById('f-lname').value,
+    email:'',phone:'+91'+phone,
+    type:evType,event_id:selEvId||null,
+    event_date:selEv?fmtDate(selEv.date,selEv.time).substring(0,25):null,
+    source:document.getElementById('f-source').value,
+    event:selEv,price:selEv?selEv.price:PRICES[evType]||299
+  };
+  document.getElementById('pay-amount').textContent='₹'+_bookingData.price;
+  document.getElementById('pay-step-amount').textContent='₹'+_bookingData.price;
+  document.getElementById('pay-event-name').textContent=selEv?selEv.title+' · '+fmtDate(selEv.date,selEv.time).substring(0,15):'—';
+  goToStep(2);
+}
+
+// ── UPI ──
+function selectUPI(app){
+  _selectedUPI=app;
+  document.querySelectorAll('.upi-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('upi-'+app)?.classList.add('selected');
+  const openBtn=document.getElementById('open-upi-btn');
+  const labels={gpay:'Open Google Pay',phonepe:'Open PhonePe',paytm:'Open Paytm',other:'Open UPI App'};
+  openBtn.textContent=(labels[app]||'Open UPI App')+' →';
+  openBtn.style.display='block';
+}
+function openUPIApp(){
+  const upiId='speakcircle@slc';
+  const amount=(_bookingData&&_bookingData.price)||299;
+  const note=encodeURIComponent('SpeakCircle Event Booking');
+  const baseUPI=`upi://pay?pa=${upiId}&pn=${encodeURIComponent('SpeakCircle')}&am=${amount}&cu=INR&tn=${note}`;
+  const links={
+    gpay:`gpay://upi/pay?pa=${upiId}&pn=${encodeURIComponent('SpeakCircle')}&am=${amount}&cu=INR&tn=${note}`,
+    phonepe:`phonepe://pay?pa=${upiId}&pn=${encodeURIComponent('SpeakCircle')}&am=${amount}&cu=INR&tn=${note}`,
+    paytm:`paytmmp://pay?pa=${upiId}&pn=${encodeURIComponent('SpeakCircle')}&am=${amount}&cu=INR&tn=${note}`,
+  };
+  const appUrl=links[_selectedUPI];
+  if(appUrl){
+    let launched=false;
+    const iframe=document.createElement('iframe');iframe.style.display='none';document.body.appendChild(iframe);iframe.src=appUrl;
+    const checkTimer=setTimeout(()=>{if(!launched){window.location.href=baseUPI;}if(document.body.contains(iframe))document.body.removeChild(iframe);},1200);
+    const handler=function(){if(document.hidden){launched=true;clearTimeout(checkTimer);if(document.body.contains(iframe))document.body.removeChild(iframe);document.removeEventListener('visibilitychange',handler);}};
+    document.addEventListener('visibilitychange',handler);
+  }else{window.location.href=baseUPI;}
+}
+function copyUPI(){
+  navigator.clipboard.writeText('speakcircle@slc').then(()=>{
+    const btn=document.getElementById('copy-btn');btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    const el=document.createElement('textarea');el.value='speakcircle@slc';document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el);
+    const btn=document.getElementById('copy-btn');btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  });
+}
+
+// ── STEP 2 → 3: CONFIRM ──
+async function confirmPayment(){
+  const txn=document.getElementById('txn-id').value.trim();
+  const err=document.getElementById('err2');
+  if(!txn||txn.length<6){err.textContent='Please enter your UPI Transaction ID (found in your payment app).';err.style.display='block';return;}
+  err.style.display='none';
+  const btn=document.querySelector('#step2 .modal-btn');
+  btn.disabled=true;btn.textContent='Confirming…';
+  try{
+    const{error}=await db.from('bookings').insert({
+      name:_bookingData.name,email:_bookingData.email,phone:_bookingData.phone,
+      type:_bookingData.type,event_id:_bookingData.event_id||null,
+      event_date:_bookingData.event_date||null,source:_bookingData.source,
+      status:'pending',txn_id:txn,
+    });
+    if(error&&!error.message.includes('txn_id')){throw error;}
+    if(_bookingData.event){
+      await db.from('events').update({booked:(_bookingData.event.booked||0)+1}).eq('id',_bookingData.event_id);
+      _bookingData.event.booked=(_bookingData.event.booked||0)+1;
+      renderListing();
+    }
+    const msg=encodeURIComponent(
+      `Hi SpeakCircle! \n\nI just booked a spot:\n\nName: ${_bookingData.name}\nPhone: ${_bookingData.phone}\nEvent: ${_bookingData.event?_bookingData.event.title:'—'}\nDate: ${_bookingData.event_date||'—'}\nAmount Paid: ₹${_bookingData.price}\nUPI Transaction ID: ${txn}\n\nPlease confirm my booking. Thank you!`
+    );
+    document.getElementById('whatsapp-link').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    document.getElementById('conf-txn').textContent=txn;
+    goToStep(3);
+  }catch(e){
+    err.textContent='Error: '+e.message;err.style.display='block';
+  }finally{
+    btn.disabled=false;btn.textContent='Confirm booking →';
+  }
+}
+
+// ── INIT ──
+renderFAQ('faq-main-list');
+loadEvents();
+</script>
+</body>
+</html>

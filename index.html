@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SpeakCircle Chennai — Small Group Events Near Metro</title>
+<meta name="description" content="Structured small-group events in Chennai — 60 minutes, capped at 10 people, always near a metro station. Skill, Social and Network circles."/>
+<meta property="og:title" content="SpeakCircle Chennai — Find Your Next Circle"/>
+<meta property="og:description" content="Small-group events for young professionals in Chennai. Skill, Social and Network circles near metro stations."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://speakcircle.in"/>
+<meta property="og:image" content="https://speakcircle.in/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="SpeakCircle Chennai"/>
+<meta name="twitter:description" content="Small-group events for young professionals in Chennai. 60 min, 10 people, near metro."/>
+<meta name="twitter:image" content="https://speakcircle.in/og-image.png"/>
+<link rel="canonical" href="https://speakcircle.in"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%23C84B2F'/><circle cx='40' cy='34' r='11' fill='%23FAF7F2'/><path d='M23 50 Q40 63 57 50' stroke='%23FAF7F2' stroke-width='3.5' stroke-linecap='round' fill='none'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF7F2;--cream2:#F2EDE4;--cream3:#E8E0D2;
+  --ink:#1A1510;--ink2:#3D3529;--ink3:#6B5F4F;--ink4:#9C8E7C;
+  --rust:#C84B2F;--rust-l:#F0C4B8;--rust-d:#8B2E19;
+  --teal:#1B6B62;--teal-l:#B8DAD6;
+  --amber:#D4820A;--amber-l:#F5DCA8;
+  --white:#FFFFFF;--border:rgba(26,21,16,0.1);--border2:rgba(26,21,16,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;background:rgba(250,247,242,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-center{display:flex;align-items:center;gap:4px;background:var(--cream2);border:1px solid var(--border2);border-radius:100px;padding:3px 5px;}
+.nav-pill{padding:5px 12px;border-radius:100px;font-size:12px;color:var(--ink3);border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;font-weight:500;text-decoration:none;display:inline-block;cursor:pointer;}
+.nav-pill:hover{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.city-dot{width:7px;height:7px;border-radius:50%;background:var(--rust);animation:blink 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+.btn-nav{background:var(--ink);color:var(--cream);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;white-space:nowrap;text-decoration:none;display:inline-block;}
+.btn-nav:hover{background:var(--rust);}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;}
+.mobile-nav{display:none;flex-direction:column;gap:6px;padding:12px 20px 16px;background:var(--cream);border-bottom:1px solid var(--cream3);position:fixed;top:60px;left:0;right:0;z-index:99;box-shadow:0 8px 24px rgba(26,21,16,0.08);}
+.mobile-nav.open{display:flex;}
+@media(max-width:640px){.nav-center{display:none;}.nav-burger{display:flex;}.nav-right .btn-nav{display:none;}}
+@media(min-width:768px){nav{padding:0 40px;height:64px;}.mobile-nav{top:64px;}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 20px 60px;max-width:1200px;margin:0 auto;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:'Courier Prime',monospace;font-size:11px;color:var(--rust);letter-spacing:0.1em;background:var(--rust-l);padding:5px 14px;border-radius:4px;margin-bottom:22px;width:fit-content;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,10vw,92px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;margin-bottom:20px;}
+.hero-title em{font-style:italic;color:var(--rust);}
+.hero-sub{font-size:17px;color:var(--ink3);line-height:1.7;max-width:500px;font-weight:300;margin-bottom:36px;}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.btn-primary{background:var(--ink);color:var(--cream);padding:14px 28px;border-radius:100px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{background:var(--rust);}
+.btn-ghost{padding:13px 24px;border-radius:100px;font-size:15px;font-weight:500;border:1.5px solid var(--border2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;color:var(--ink3);background:transparent;text-decoration:none;display:inline-block;}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.hero-stats{display:flex;gap:36px;margin-top:60px;padding-top:40px;border-top:1px solid var(--border2);flex-wrap:wrap;}
+.stat-val{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--ink);line-height:1;}
+.stat-lbl{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.12em;color:var(--ink4);margin-top:5px;}
+
+/* CIRCLE TYPES */
+.circles-section{padding:80px 20px;background:var(--white);}
+.circles-inner{max-width:1200px;margin:0 auto;}
+.circles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px;}
+.circle-card{border-radius:16px;padding:32px 28px;transition:transform 0.22s;cursor:pointer;text-decoration:none;display:block;}
+.circle-card:hover{transform:translateY(-4px);}
+.circle-card.skill{background:var(--rust-l);}
+.circle-card.social{background:var(--teal-l);}
+.circle-card.network{background:var(--amber-l);}
+.circle-tag{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.14em;font-weight:700;margin-bottom:14px;}
+.circle-tag.skill{color:var(--rust-d);}
+.circle-tag.social{color:var(--teal);}
+.circle-tag.network{color:var(--amber);}
+.circle-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);margin-bottom:8px;}
+.circle-desc{font-size:13px;color:var(--ink3);line-height:1.65;margin-bottom:20px;font-weight:300;}
+.circle-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;}
+.circle-price.skill{color:var(--rust);}
+.circle-price.social{color:var(--teal);}
+.circle-price.network{color:var(--amber);}
+.circle-price span{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:400;color:var(--ink4);}
+
+/* WHY */
+.section{padding:80px 20px;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.sec-lbl{font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:0.14em;color:var(--ink4);display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sec-lbl::before{content:'';display:block;width:20px;height:1px;background:var(--ink4);}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,44px);font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:14px;}
+#why{background:var(--ink);}
+#why .sec-lbl{color:rgba(250,247,242,0.4);}
+#why .sec-lbl::before{background:rgba(250,247,242,0.4);}
+#why .sec-title{color:var(--cream);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,0.06);margin-top:40px;border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;}
+.why-item{background:var(--ink2);padding:28px 24px;transition:background 0.2s;}
+.why-item:hover{background:rgba(200,75,47,0.15);}
+.why-ico{font-size:24px;margin-bottom:16px;}
+.why-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--cream);margin-bottom:8px;}
+.why-desc{font-size:13px;color:rgba(250,247,242,0.6);line-height:1.65;font-weight:300;}
+
+/* STORIES */
+#stories{background:var(--cream);}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px;}
+.story-card{background:var(--white);border:1px solid var(--border2);border-radius:12px;padding:24px;}
+.story-q{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.65;color:var(--ink2);margin-bottom:20px;}
+.story-author{display:flex;align-items:center;gap:12px;}
+.story-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:800;flex-shrink:0;}
+.story-name{font-size:13px;font-weight:600;color:var(--ink);}
+.story-role{font-size:11px;color:var(--ink4);}
+.story-tag{display:inline-block;font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.06em;padding:2px 7px;border-radius:3px;margin-top:3px;}
+
+/* FAQ */
+#faq{background:var(--cream2);}
+.faq-list{max-width:700px;margin-top:32px;}
+.faq-item{border-bottom:1px solid var(--border2);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--ink);gap:12px;-webkit-tap-highlight-color:transparent;user-select:none;}
+@media(hover:hover){.faq-q:hover{color:var(--rust);}}
+.faq-ico{font-size:18px;color:var(--ink4);transition:transform 0.2s;flex-shrink:0;}
+.faq-a{font-size:13px;color:var(--ink3);line-height:1.7;padding-bottom:16px;display:none;}
+.faq-item.open .faq-q{color:var(--ink);}
+.faq-item.open .faq-a{display:block;}
+.faq-item.open .faq-ico{transform:rotate(45deg);color:var(--rust);}
+
+/* CTA */
+.cta{background:var(--rust);padding:80px 20px;text-align:center;}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(28px,6vw,52px);font-weight:900;letter-spacing:-0.02em;line-height:1.05;color:#fff;margin-bottom:14px;}
+.cta p{font-size:15px;color:rgba(255,255,255,0.85);max-width:480px;margin:0 auto 28px;line-height:1.65;font-weight:300;}
+.btn-white{background:#fff;color:var(--rust);padding:14px 32px;border-radius:100px;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-white:hover{background:var(--cream);}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--cream);padding:56px 20px 28px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:flex;gap:40px;margin-bottom:40px;flex-wrap:wrap;}
+.footer-brand{max-width:260px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.footer-brand p{font-size:12px;color:rgba(250,247,242,0.5);line-height:1.7;margin-bottom:14px;}
+.footer-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.07);padding:5px 10px;border-radius:4px;font-size:11px;color:rgba(250,247,242,0.5);font-family:'Courier Prime',monospace;}
+.footer-col h4{font-family:'Courier Prime',monospace;font-size:9px;letter-spacing:0.12em;color:rgba(250,247,242,0.3);margin-bottom:14px;}
+.footer-col a{display:block;font-size:13px;color:rgba(250,247,242,0.55);text-decoration:none;margin-bottom:9px;cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:var(--cream);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{font-size:11px;color:rgba(250,247,242,0.3);}
+.admin-link{font-size:11px;color:rgba(250,247,242,0.2);text-decoration:none;font-family:'Courier Prime',monospace;transition:color 0.2s;}
+.admin-link:hover{color:rgba(250,247,242,0.5);}
+
+/* RESPONSIVE */
+@media(min-width:768px){
+  .hero{padding:120px 40px 80px;}
+  .circles-section{padding:100px 40px;}
+  .section{padding:100px 40px;}
+  .cta{padding:100px 40px;}
+  footer{padding:64px 40px 32px;}
+}
+@media(max-width:480px){
+  .hero-stats{gap:20px;}
+  .stat-val{font-size:26px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/">
+    <svg width="32" height="32" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+      <circle cx="36" cy="36" r="33" stroke="#1A1510" stroke-width="2.5"/>
+      <circle cx="36" cy="30" r="10" fill="#C84B2F"/>
+      <path d="M20 44 Q36 56 52 44" stroke="#C84B2F" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M10 36 Q10 20 24 14" stroke="#1A1510" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+      <path d="M62 36 Q62 20 48 14" stroke="#1A1510" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.25"/>
+    </svg>
+    <span>Speak<em style="color:#C84B2F;font-style:italic;">Circle.</em></span>
+  </a>
+  <div class="nav-center">
+    <a class="nav-pill" href="/events">Events</a>
+    <a class="nav-pill" href="#why">Why us</a>
+    <a class="nav-pill" href="#stories">Stories</a>
+    <a class="nav-pill" href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <span class="city-dot"></span>
+    <a class="btn-nav" href="/events">Book a spot</a>
+    <button class="nav-burger" id="nav-burger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a class="nav-pill" href="/events" onclick="closeMobileNav()">Events</a>
+  <a class="nav-pill" href="#why" onclick="closeMobileNav()">Why us</a>
+  <a class="nav-pill" href="#stories" onclick="closeMobileNav()">Stories</a>
+  <a class="nav-pill" href="#faq" onclick="closeMobileNav()">FAQ</a>
+  <a class="btn-nav" href="/events" style="width:100%;margin-top:8px;text-align:center;" onclick="closeMobileNav()">Book a spot</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">&#9679; Chennai &nbsp;&middot;&nbsp; Small groups</div>
+  <h1 class="hero-title">Find your<br><em>next circle.</em></h1>
+  <p class="hero-sub">Structured small-group events &mdash; 60 minutes, capped at 10 people, always near a Chennai metro station.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="/events">Browse events</a>
+    <a class="btn-ghost" href="#why">How it works</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">60</div><div class="stat-lbl">MINUTES PER SESSION</div></div>
+    <div><div class="stat-val">10</div><div class="stat-lbl">MAX PER CIRCLE</div></div>
+    <div><div class="stat-val">3</div><div class="stat-lbl">CIRCLE TYPES</div></div>
+    <div><div class="stat-val">5m</div><div class="stat-lbl">FROM METRO</div></div>
+  </div>
+</section>
+
+<!-- CIRCLE TYPES -->
+<section class="circles-section">
+  <div class="circles-inner">
+    <div class="sec-lbl">WHAT WE OFFER</div>
+    <h2 class="sec-title">Three circles.<br>One goal &mdash; connection.</h2>
+    <div class="circles-grid">
+      <a class="circle-card skill" href="/events">
+        <div class="circle-tag skill">SKILL CIRCLE</div>
+        <div class="circle-name">English Speaking</div>
+        <div class="circle-desc">Structured speaking practice in a safe, supportive small group. All levels welcome &mdash; no grammar policing.</div>
+        <div class="circle-price skill">&#8377;299 <span>per session</span></div>
+      </a>
+      <a class="circle-card social" href="/events">
+        <div class="circle-tag social">SOCIAL CIRCLE</div>
+        <div class="circle-name">Fun Social</div>
+        <div class="circle-desc">Light activities and conversation prompts designed to help you meet people in Chennai without the awkwardness.</div>
+        <div class="circle-price social">&#8377;249 <span>per session</span></div>
+      </a>
+      <a class="circle-card network" href="/events">
+        <div class="circle-tag network">NETWORK CIRCLE</div>
+        <div class="circle-name">Professional Network</div>
+        <div class="circle-desc">Structured cross-industry conversations. Leave with 3&ndash;5 real connections, not a pile of business cards.</div>
+        <div class="circle-price network">&#8377;399 <span>per session</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="section-inner">
+    <div class="sec-lbl">WHY SPEAKCIRCLE</div>
+    <h2 class="sec-title" style="color:var(--cream)">Not just another event.<br>A designed experience.</h2>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-ico">&#127919;</div><div class="why-title">Fixed format</div><div class="why-desc">Every session follows the exact same structure. Anxiety drops, participation soars.</div></div>
+      <div class="why-item"><div class="why-ico">&#128101;</div><div class="why-title">5&ndash;10 people only</div><div class="why-desc">Hard-capped every session. Small enough nobody gets lost.</div></div>
+      <div class="why-item"><div class="why-ico">&#128205;</div><div class="why-title">Always near metro</div><div class="why-desc">Every venue within 5 minutes of a Chennai metro stop.</div></div>
+      <div class="why-item"><div class="why-ico">&#127897;</div><div class="why-title">Trained facilitators</div><div class="why-desc">Certified and rated. They make sure everyone speaks.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="section" id="stories">
+  <div class="section-inner">
+    <div class="sec-lbl">MEMBER STORIES</div>
+    <h2 class="sec-title">From Chennai. For Chennai.</h2>
+    <div class="stories-grid">
+      <div class="story-card">
+        <div class="story-q">&ldquo;I moved to Chennai 3 months ago and barely knew anyone. After two Social Circles, I had a WhatsApp group with 6 people.&rdquo;</div>
+        <div class="story-author">
+          <div class="story-av" style="background:#F0C4B8;color:#8B2E19;">PR</div>
+          <div><div class="story-name">Priya R.</div><div class="story-role">Software Engineer</div><div class="story-tag" style="background:#B8DAD6;color:#1B6B62;">SOCIAL CIRCLE</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-q">&ldquo;Three Skill Circles later, I gave a team presentation without a note card. My manager noticed.&rdquo;</div>
+        <div class="story-author">
+          <div class="story-av" style="background:#F0C4B8;color:#8B2E19;">AK</div>
+          <div><div class="story-name">Arjun K.</div><div class="story-role">Product Manager</div><div class="story-tag" style="background:#F0C4B8;color:#8B2E19;">SKILL CIRCLE</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-q">&ldquo;At a Network Circle on freelancing, someone needed a designer. I was in the room. That became my first paid project.&rdquo;</div>
+        <div class="story-author">
+          <div class="story-av" style="background:#F5DCA8;color:#D4820A;">SM</div>
+          <div><div class="story-name">Sneha M.</div><div class="story-role">Freelance Designer</div><div class="story-tag" style="background:#F5DCA8;color:#D4820A;">NETWORK CIRCLE</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="sec-lbl">QUESTIONS</div>
+    <h2 class="sec-title">Before you book</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need to prepare anything? <span class="faq-ico">+</span></div>
+        <div class="faq-a">For Skill and Social Circles &mdash; nothing. Just show up. For Network Circles, prepare a 30-second intro about yourself.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What if my English is not strong? <span class="faq-ico">+</span></div>
+        <div class="faq-a">Skill Circles are for all levels. No grammar policing. Imperfect English is celebrated here.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">I&rsquo;m introverted. Will I be forced to speak? <span class="faq-ico">+</span></div>
+        <div class="faq-a">You&rsquo;ll be gently invited, not forced. Most introverts speak more in one session than they do in a week.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the refund policy? <span class="faq-ico">+</span></div>
+        <div class="faq-a">Full refund if cancelled 12+ hours before. If we cancel, full refund plus a discount on your next booking.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I pay? <span class="faq-ico">+</span></div>
+        <div class="faq-a">UPI only &mdash; GPay, PhonePe, Paytm or any UPI app. Pay to <strong>speakcircle@slc</strong>, then enter your transaction ID to confirm your spot.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How many people will be there? <span class="faq-ico">+</span></div>
+        <div class="faq-a">Every circle is capped at 10 people. Most sessions have 6&ndash;8 attendees for the ideal group dynamic.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Your first circle<br>starts with one booking.</h2>
+  <p>5 to 10 people. 60 minutes. One trained facilitator. Near a Chennai metro station.</p>
+  <a class="btn-white" href="/events">See upcoming events</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 72 72" fill="none" style="flex-shrink:0;">
+            <circle cx="36" cy="36" r="33" stroke="#FAF7F2" stroke-width="2.5"/>
+            <circle cx="36" cy="30" r="10" fill="#C84B2F"/>
+            <path d="M20 44 Q36 56 52 44" stroke="#C84B2F" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M10 36 Q10 20 24 14" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+            <path d="M62 36 Q62 20 48 14" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.3"/>
+          </svg>
+          <span>Speak<em style="color:#C84B2F;font-style:italic;">Circle.</em></span>
+        </div>
+        <p>Curated small-group events in Chennai for young adults who want to communicate better and connect deeper.</p>
+        <div class="footer-badge"><span class="city-dot" style="width:6px;height:6px;"></span>&nbsp;Chennai only</div>
+      </div>
+      <div class="footer-col">
+        <h4>CIRCLES</h4>
+        <a href="/events">Skill Circle</a>
+        <a href="/events">Social Circle</a>
+        <a href="/events">Network Circle</a>
+      </div>
+      <div class="footer-col">
+        <h4>CONNECT</h4>
+        <a href="https://instagram.com/speakcirclechennai" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/919445883798?text=Hi%20SpeakCircle!%20I%20want%20to%20know%20more%20about%20your%20circles." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footer-year"></p>
+      <a href="/admin" class="admin-link">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open');}
+function toggleFaq(el){el.parentElement.classList.toggle('open');}
+
+// Dynamic copyright year
+document.getElementById('footer-year').textContent =
+  '\u00A9 ' + new Date().getFullYear() + ' SpeakCircle Chennai. All rights reserved.';
+
+// Close mobile nav on outside click
+document.addEventListener('click',function(e){
+  var nav=document.getElementById('mobile-nav');
+  var burger=document.getElementById('nav-burger');
+  if(nav.classList.contains('open')&&!nav.contains(e.target)&&!burger.contains(e.target)){
+    nav.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
